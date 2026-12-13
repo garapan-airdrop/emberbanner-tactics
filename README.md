@@ -1,55 +1,56 @@
-# Emberbanner: Hold the Ford
+# Ashfall Banner — Ford of Cinders
 
-[![make.fun bounty](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
-[![rank](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/garapan-airdrop/emberbanner-tactics/rank.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600/leaderboard)
+[![make.fun](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
+[![rank](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/garapan-airdrop/emberbanner-tactics/rank.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
 [![reward](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/garapan-airdrop/emberbanner-tactics/reward.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
 
-A complete turn-based tactics game in the browser: five heroes hold a river ford
-against the cinder host across three missions. Pure static files, no network,
-no assets — every sprite is drawn procedurally on canvas and every sound is
-synthesised with WebAudio.
+A branching turn-based tactics campaign that runs offline in a desktop browser from static files — no build step, no network, no libraries. Open `game/index.html` through any static server and play with mouse, touch or keyboard.
 
-## How to play
+## The campaign
 
-- Click a hero, then a **blue tile** to move (terrain costs apply: forest, hills
-  and ruins cost 2; the river is impassable except at the ford).
-- **Red tiles** are attack targets. Hover any foe for a **damage & hit-% forecast**
-  with the reasons spelled out — forest/ruins cover, high-ground bonus, banner aura.
-- Each hero also has **two abilities** (keys `1` / `2` or the panel buttons):
-  shield slam with knockback, rally cry, ember volley, piercing shot, impale,
-  ford guard shields, lantern heal, ember blessing, ember nova, spark dash.
-- `E` ends your turn; the enemy AI then moves — raiders charge, bowmen and hexers
-  pick off your weakest hero, brutes block the ford, and the boss **Karg the Ashen**
-  novas when surrounded.
-- Keyboard: WASD/arrows move the grid cursor, Enter selects/confirms, Tab cycles
-  heroes, Esc pauses (or cancels targeting), M mutes.
+Seven heroes carry one banner through eight battlefields (seven on any road — the campaign forks after mission II):
 
-## Missions
+1. **The Ford of Cinders** — rout raiders across a river ford, powder barrels included
+2. **Hold the Banner Point** — hold the muster hill for 4 rounds in the rain, against waves
+3. **The Mire Road** *(branch A)* — escort Elder Sarn through fog and spiders to the gate
+   **Relic of the Ruin Court** *(branch B)* — seize and hold the dawn relic at night
+4. **Night of Embers** — survive 6 rounds while fire spreads and imps burst
+5. **Warlord Grask** — boss: summons, telegraphed cleaves, enrage at half health
+6. **The Ashen Gate** — grave knights and ogres in the fog
+7. **Ashmother Vex** — final boss: firestorm telegraphs, imp summons, a teleporting phase two
 
-1. **First Crossing** — rout every raider crossing the ford.
-2. **Hold the Ford** — survive 5 rounds with the banner standing.
-3. **Karg the Ashen** — slay the warlord of the cinder host.
+Every mission ends with a grade (S/A/B/C) for speed, losses and remaining strength, plus a campaign grade and New Game+.
 
-Victory is graded S/A/B/C from rounds, damage and heroes standing, with full
-battle statistics. Defeat offers an instant retry.
+## Systems
 
-## Features
+- **7 hero classes** (knight, archer, mage, cleric, rogue, lancer, druid), each with **3 abilities + an ultimate** charged by fighting; level-ups offer a choice between two perk branches per hero; loot drops auto-equip to a fitting hero.
+- **12 enemy kinds + 2 bosses** with an AI that flanks, focuses wounded prey, keeps healers back and mending, holds archer spacing, contests objectives and hunts the escort.
+- **Initiative turns** — heroes and foes interleaved by speed, shown on the turn-order bar.
+- **Damage forecast** before every strike: hit %, damage, crit, counterattack, and *why* (cover, flank, high ground, fog, veil…).
+- **Terrain that changes the plan**: forest/ruin cover, high ground, river + ford, swamp, burning ground that spreads, spike traps, exploding powder barrels, banner points, escape gates.
+- **Weather & time** (rain, fog, ember storm; dawn, day, dusk, night) bend accuracy and sight.
+- **Status & morale**: burn, poison, stun, slow, root, bless, veil, brace, regrowth, taunt; combo chains reward focus fire.
+- Zones of control, counterattacks, knockback/pull, summons, reinforcements, minimap, battle chronicle, tutorial, help/pause/mute, animation speed, and an **Auto-battle** banner-captain.
+- Fully synthesized WebAudio war-lute music and sound effects. Zero network requests.
 
-- 12×9 tactical grid: meadow, emberwood cover, river + ford chokepoint, high
-  ground, ruins, standing stones — positioning genuinely changes the maths.
-- 5 hero classes with distinct silhouettes, HP/MP, move/range/damage/speed,
-  cooldowns and MP costs; 5 enemy types with visible intent.
-- Turn-order bar in initiative order, phase banners, floating damage numbers,
-  miss reasons in the battle log, particles, projectiles, screen shake, hit flash,
-  tile-to-tile slide animation, cancel-move undo.
-- Synthesised SFX (sword, bow, blast, heal, horns, victory jingle) plus a quiet
-  ember-camp music loop. Deterministic with `?seed=`; `?test=1` runs a headless
-  smoke test through the real rules.
+## Layout
 
-## Run it
+- `game/index.html` + `game/style.css` — page and war-table theme
+- `game/js/data.js` — classes, enemies, mission maps, perks, loot
+- `game/js/board.js` — tactics engine: movement, zones of control, forecast, status
+- `game/js/ai.js` — enemy brain and boss telegraphs
+- `game/js/render.js` — canvas battlefield, silhouettes, weather, juice
+- `game/js/audio.js` — synthesized music and SFX
+- `game/js/main.js` — campaign flow, turns, input, HUD
+- `main.ts` — hand-in program: copies `game/` + `screenshots/` to the output and writes `dossier.json`
+- `screenshots/` — four real renders of the game (title, battle, forecast, boss)
 
-Serve `game/` with any static server and open `index.html` in desktop Chrome.
-Hand in with `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts`.
+Hand in locally with `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts`.
 
-Built for the make.fun turn-based tactics bounty — join via
-https://make.fun/r/jjqnkn84 (referral: ?ref=jjqnkn84).
+## License
+
+MIT — see `LICENSE`.
+
+---
+
+Built for the make.fun bounty [best-turn-based-tactics-game-20261213-1600](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600?ref=jjqnkn84). Join make.fun with my referral: https://make.fun/r/jjqnkn84
