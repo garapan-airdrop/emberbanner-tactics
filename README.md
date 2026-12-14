@@ -11,10 +11,10 @@ Lead **10 heroes** through a **branching 14-mission campaign** — rout, defend,
 escort, rescue, survive and assassination objectives — make choices that echo into later
 missions and **3 different endings**, then do it again in **New Game+**.
 
-![Title screen](screenshots/title.png)
-![Battle — the Bridge of Bells](screenshots/battle.png)
-![Campaign map](screenshots/campaign.png)
-![Boss fight — Meteor of the Ninth](screenshots/boss.png)
+![Title screen](screenshots/title.jpg)
+![Battle — the Bridge of Bells](screenshots/battle.jpg)
+![Campaign map](screenshots/campaign.jpg)
+![Boss fight — Meteor of the Ninth](screenshots/boss.jpg)
 
 ## ▶ How to play
 
